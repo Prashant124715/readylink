@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>READY-LINK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#050505;--card:#141414;--line:#262626;--pu:#863FE2;--go:#E8C55B;--tx:#fff;--mu:#9a9a9a;--ok:#3ecf8e;--bad:#ef5350;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:18px;letter-spacing:1px}h1 span{color:var(--go)}.tag{color:var(--mu);font-size:12px}
+nav button,.btn{background:var(--card);color:var(--tx);border:1px solid var(--line);padding:8px 13px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{background:var(--pu);border-color:var(--pu)}.btn.p{background:var(--pu);border-color:var(--pu)}.btn.g{background:var(--go);color:#000;border-color:var(--go);font-weight:600}.btn.r{border-color:var(--bad);color:var(--bad)}.btn:disabled{opacity:.35;cursor:not-allowed}
+main{padding:14px 18px;max-width:1200px;margin:auto}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.card h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--go)}
+.sim{background:#2a2210;color:var(--go);font-size:11px;padding:2px 7px;border-radius:99px;border:1px solid #5b4a1a}
+.b{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600}.ok{background:#12301f;color:var(--ok)}.no{background:#3a1717;color:var(--bad)}.un{background:#3a3010;color:var(--go)}.pu{background:#2a1a4d;color:#b992f5}
+.hint{background:#1d1233;border:1px solid var(--pu);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.warn{background:#3a1717;border:1px solid var(--bad);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--mu);margin:6px 0 2px}input,select{width:100%;background:#0b0b0b;color:#fff;border:1px solid var(--line);border-radius:8px;padding:7px}
+.hosp{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}.hosp.rec{border-color:var(--go)}.hosp.x{opacity:.55}
+.bar{height:6px;background:#222;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pu)}
+.fr{display:grid;grid-template-columns:150px 1fr 48px;gap:8px;align-items:center;font-size:12px;margin:3px 0;color:var(--mu)}
+.big{font-size:26px;font-weight:700;color:var(--go)}table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:5px;border-bottom:1px solid var(--line);text-align:left}
+.ms{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}svg{width:100%;height:auto;background:#0a0a0a;border-radius:8px}
+.tok{font-family:monospace;color:var(--go);word-break:break-all}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.presets{max-width:1200px;margin:12px auto 0;padding:0 18px}.presets details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}.presets summary{cursor:pointer;color:var(--go);font-weight:600}.presets .row{margin-top:10px}
+.scroll{overflow-x:auto}.scroll table{min-width:540px}.section-note{font-size:11px;color:var(--mu);margin:0 0 8px}
+.alert-row{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}.alert-row:last-child{border-bottom:0}
+.sev-high{background:#3a1717;color:var(--bad)}.sev-medium{background:#3a3010;color:var(--go)}.sev-low{background:#2a1a4d;color:#b992f5}
+.chart-row{display:grid;grid-template-columns:125px 1fr 38px;gap:8px;align-items:center;margin:8px 0;font-size:12px}.chart-track{height:11px;background:#222;border-radius:8px;overflow:hidden}.chart-fill{height:100%;background:var(--pu);border-radius:8px}
+.split{display:flex;align-items:center;gap:14px}.donut{width:90px;height:90px;border-radius:50%;background:conic-gradient(var(--ok) var(--accepted),var(--go) 0);position:relative;flex:none}.donut:after{content:"";position:absolute;inset:15px;background:var(--card);border-radius:50%}.trend{min-height:180px}.trend svg{background:transparent}
+@media(max-width:600px){header{padding:10px}.presets,main{padding-left:10px;padding-right:10px}.chart-row{grid-template-columns:100px 1fr 32px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div><h1>READY<span>-LINK</span></h1><div class="tag">Don't just find a hospital. Find one ready to treat. · Mumbai</div></div>
+<nav id="nav"></nav><span class="sim">ALL DATA SIMULATED · prototype, not a medical device · no BMC/108 integration</span></header>
+<section class="presets"><details><summary>Screenshot presets · simulated demo states</summary><div class="row">
+<button class="btn" onclick="preset('compare')">1. Hospital comparison</button>
+<button class="btn" onclick="preset('accepted')">2. Request accepted + token</button>
+<button class="btn" onclick="preset('diversion')">3. Diversion alert</button>
+<button class="btn" onclick="preset('offline')">4. Offline warning</button>
+<button class="btn" onclick="preset('control')">5. Control room</button>
+</div></details></section>
+<main id="app"></main>
+<script>
+const W={cap:30,res:25,trv:15,prep:15,fr:10,rel:5};
+const LBL={cap:'Medical capability match',res:'Confirmed resources',trv:'Travel time',prep:'Preparation time',fr:'Data freshness',rel:'Historical reliability'};
+const PT={amb:[70,270],A:[210,190],B:[500,95],C:[340,255],D:[115,115],E:[420,170],F:[525,250]};
+const HOSPITAL_SEED={
+ A:{n:'Hospital A (Simulated)',d:3,eta:12,cardio:'no',neuro:'yes',trauma:'unv',icu:'yes',cath:'unv',ct:'yes',upd:5,conf:'High',rel:.6,v:{cap:0,res:.7,trv:1,prep:.8,fr:1,rel:.6}},
+ B:{n:'Hospital B (Simulated)',d:7,eta:20,cardio:'yes',neuro:'yes',trauma:'yes',icu:'yes',cath:'yes',ct:'yes',upd:3,conf:'High',rel:.85,v:{cap:1,res:1,trv:.75,prep:.9,fr:1,rel:.85}},
+ C:{n:'Hospital C (Simulated)',d:5,eta:16,cardio:'unv',neuro:'yes',trauma:'no',icu:'yes',cath:'no',ct:'yes',upd:47,conf:'Low',rel:.7,v:{cap:.5,res:.6,trv:.9,prep:.6,fr:.5,rel:.7}},
+ D:{n:'Andheri Junction Hospital D (Simulated)',d:4,eta:14,cardio:'unv',neuro:'no',trauma:'yes',icu:'yes',cath:'unv',ct:'yes',upd:12,conf:'Medium',rel:.55,v:{cap:.4,res:.4,trv:.95,prep:.35,fr:.8,rel:.55}},
+ E:{n:'Harbourview Medical Centre E (Simulated)',d:9,eta:25,cardio:'yes',neuro:'unv',trauma:'yes',icu:'no',cath:'yes',ct:'unv',upd:8,conf:'Medium',rel:.72,v:{cap:.7,res:.5,trv:.55,prep:.6,fr:.9,rel:.72}},
+ F:{n:'Powai Lake Specialty Centre F (Simulated)',d:11,eta:29,cardio:'no',neuro:'yes',trauma:'yes',icu:'unv',cath:'no',ct:'yes',upd:26,conf:'Low',rel:.64,v:{cap:.2,res:.3,trv:.45,prep:.5,fr:.6,rel:.64}}
+};
+const EMERGENCY_CASES=[
+ {id:'1042',category:'Cardiac',hr:128,bp:'90/60',spo2:91,loc:'Andheri East'},
+ {id:'1043',category:'Stroke',hr:102,bp:'180/100',spo2:96,loc:'Bandra West'},
+ {id:'1044',category:'Trauma',hr:118,bp:'100/70',spo2:94,loc:'Kurla West'},
+ {id:'1045',category:'Respiratory',hr:116,bp:'130/85',spo2:86,loc:'Powai'},
+ {id:'1046',category:'Cardiac',hr:142,bp:'88/58',spo2:89,loc:'Dadar East'},
+ {id:'1047',category:'Trauma',hr:108,bp:'110/75',spo2:97,loc:'Versova'}
+];
+const AMBULANCE_SEED=[
+ {id:'AMB-01',status:'Idle',dest:'-',eta:'-',point:PT.amb},
+ {id:'AMB-02',status:'En route',dest:'Andheri Junction Hospital D (Simulated)',eta:'12 min',point:[390,130]},
+ {id:'AMB-03',status:'At hospital',dest:'Harbourview Medical Centre E (Simulated)',eta:'On site',point:[300,220]},
+ {id:'AMB-04',status:'Handover',dest:'Powai Lake Specialty Centre F (Simulated)',eta:'On site',point:[70,105]}
+];
+const HANDOFF_SEED=[
+ {t:'20:46',h:'B',o:'Accepted',w:4},{t:'20:31',h:'C',o:'Redirected',w:14},{t:'20:18',h:'A',o:'Declined',w:9},
+ {t:'20:02',h:'D',o:'Accepted',w:7},{t:'19:47',h:'E',o:'Redirected',w:21},{t:'19:32',h:'B',o:'Accepted',w:5},
+ {t:'19:15',h:'F',o:'Declined',w:12},{t:'18:58',h:'C',o:'Accepted',w:11},{t:'18:42',h:'D',o:'Redirected',w:17},
+ {t:'18:27',h:'B',o:'Accepted',w:3},{t:'18:09',h:'E',o:'Declined',w:8},{t:'17:51',h:'A',o:'Redirected',w:22},
+ {t:'17:36',h:'F',o:'Accepted',w:13},{t:'17:20',h:'C',o:'Redirected',w:16},{t:'17:04',h:'D',o:'Accepted',w:6},
+ {t:'16:48',h:'B',o:'Accepted',w:4},{t:'16:31',h:'E',o:'Redirected',w:19},{t:'16:12',h:'F',o:'Accepted',w:10}
+];
+const ALERT_SEED=[
+ {severity:'High',title:'Peak-hour congestion',detail:'Western Express Highway · simulated delay +12 min'},
+ {severity:'High',title:'Monsoon flooding',detail:'Low-lying Saki Naka road segment · simulated access caution'},
+ {severity:'Medium',title:'Road closure',detail:'Link Road service lane near Andheri · simulated detour'},
+ {severity:'High',title:'Capacity change',detail:'Hospital E (Simulated) ICU capacity currently unavailable'},
+ {severity:'Medium',title:'Heavy traffic',detail:'Bandra–Kurla approach · simulated delay +8 min'},
+ {severity:'Low',title:'Data freshness',detail:'Hospital C (Simulated) resource feed last updated 47 min ago'}
+];
+const RELIABILITY_TREND={A:[72,70,69,67,65,60],B:[74,77,79,80,83,85],C:[68,70,69,72,71,70],D:[50,52,54,51,53,55],E:[78,76,74,73,71,72],F:[58,60,61,63,62,64]};
+const cloneHospitals=()=>Object.fromEntries(Object.entries(HOSPITAL_SEED).map(([k,h])=>[k,{...h,v:{...h.v}}]));
+const init=()=>({role:'amb',stage:0,cat:'Cardiac',caseId:'1042',hr:128,bp:'90/60',spo2:91,target:null,acc:false,token:null,ms:{team:0,equip:0,area:0},alert:null,p:0,from:PT.amb,off:false,done:false,hist:HANDOFF_SEED.map(x=>({...x})),H:cloneHospitals()});
+let s=init(),timer=null;
+const $=id=>document.getElementById(id);
+const sc=h=>Object.keys(W).reduce((a,k)=>a+W[k]*h.v[k],0);
+const elig=h=>h.cardio==='no'?'No cardiologist available':h.icu==='no'?'ICU capacity lost':null;
+const rank=()=>Object.keys(s.H).map(k=>({k,h:s.H[k],e:elig(s.H[k]),sc:Math.round(sc(s.H[k]))})).sort((a,b)=>(!a.e-!b.e)*-1||b.sc-a.sc);
+const el=()=>rank().filter(r=>!r.e);
+const bd=(t,c)=>`<span class="b ${c}">${t}</span>`;
+const st=v=>v==='yes'?bd('AVAILABLE','ok'):v==='no'?bd('UNAVAILABLE','no'):bd('UNVERIFIED','un');
+const pos=()=>{const t=PT[s.target||'B'];return[s.from[0]+(t[0]-s.from[0])*s.p,s.from[1]+(t[1]-s.from[1])*s.p]};
+const eta=()=>s.target?Math.max(0,Math.round(s.H[s.target].eta*(1-s.p)+(s.target==='C'?4*(1-s.p):0))):'-';
+const tok=()=>'RL-'+Math.random().toString(36).slice(2,8).toUpperCase()+'-'+Date.now().toString(36).toUpperCase();
+function go(f){f();render()}
+function reg(){
+ s.cat=$('cat').value;s.hr=+$('hr').value;s.bp=$('bp').value;s.spo2=+$('spo2').value;
+ s.caseId=$('sampleCase').value||s.caseId;s.stage=1;render();
+}
+function loadCase(id){
+ const c=EMERGENCY_CASES.find(x=>x.id===id);if(!c)return;
+ $('cat').value=c.category;$('hr').value=c.hr;$('bp').value=c.bp;$('spo2').value=c.spo2;s.caseId=c.id;
+}
+function send(k){s.target=k;s.stage=2;s.acc=false;s.token=null;s.ms={team:0,equip:0,area:0};s.alert=null;render()}
+function accept(){
+ s.acc=true;s.stage=3;s.token=tok();s.exp=Date.now()+15*60000;
+ if(s.target==='C'){Object.assign(s.H.C,{cardio:'yes',upd:0,conf:'High'});Object.assign(s.H.C.v,{cap:1,fr:1,res:.9})}
+ s.from=s.p?pos():s.from;if(!s.fromSet)s.fromSet=1;if(!timer)timer=setInterval(tick,1000);render();
+}
+function decline(){s.H[s.target].v.rel=0;lose('declined the request')}
+function lose(why){const b=el().find(r=>r.k!==s.target);s.alert={why:s.H[s.target].n+' '+why,bk:b&&b.k};s.acc=false;s.token=null;render()}
+function capLoss(){
+ const t=s.H[s.target];t.icu='no';t.v.res=.1;t.rel=Math.max(.2,t.rel-.1);
+ s.hist.unshift({t:'Live',h:s.target,o:'Redirected',w:0});lose('lost ICU capacity (simulated)');
+}
+function divert(){const k=s.alert.bk;s.from=pos();s.p=0;send(k)}
+function ms(k){if(s.acc)s.ms[k]=s.ms[k]?0:1;render()}
+function done(){
+ const h=s.H[s.target];s.hist.unshift({t:'Live',h:s.target,o:'Accepted',w:Math.round(2+Math.random()*3)});
+ h.rel=Math.min(1,h.rel+.05);h.v.rel=h.rel;s.done=true;s.stage=5;clearInterval(timer);timer=null;render();
+}
+function tick(){
+ if(s.stage!==3||s.p>=1)return;s.p=Math.min(1,s.p+.04);if(s.p>=1){render();return}
+ const a=$('amb'),e=$('eta');if(a){const q=pos();a.setAttribute('cx',q[0]);a.setAttribute('cy',q[1])}if(e)e.textContent=eta();
+}
+function ambulanceRows(){
+ return AMBULANCE_SEED.map(a=>a.id!=='AMB-01'?a:{
+  ...a,status:s.done?'Handover':s.p>=1?'At hospital':s.stage>=2?'En route':'Idle',
+  dest:s.target?s.H[s.target].n:'-',eta:s.target?(s.p>=1?'On site':eta()+' min'):'-',point:pos()
+ });
+}
+function map(){
+ const t=s.target&&PT[s.target];
+ return`<svg viewBox="0 0 600 340" role="img" aria-label="Simulated Mumbai-area coordination map">
+ <rect width="600" height="340" fill="#0a0a0a"/>
+ <path d="M0 300 Q150 220 300 290 T600 230" stroke="#1c2a44" stroke-width="22" fill="none"/>
+ <path d="M40 45 Q180 90 300 145 T575 315" stroke="#242424" stroke-width="12" fill="none"/>
+ <path d="M85 315 Q190 245 340 190 T560 40" stroke="#ef5350" stroke-width="8" stroke-dasharray="15 7" opacity=".65" fill="none"/>
+ <text x="360" y="226" fill="#ff9c99" font-size="10">WESTERN EXPRESS HWY · CONGESTED (SIM)</text>
+ <path d="M265 215 Q300 192 345 218 L355 250 Q320 267 278 247Z" fill="#1d4ed8" opacity=".35" stroke="#4f8dff" stroke-dasharray="4 3"/>
+ <text x="270" y="238" fill="#8ab4ff" font-size="10">FLOOD ZONE · SIM</text>
+ <path d="M135 152 L275 152" stroke="#E8C55B" stroke-width="8" stroke-dasharray="6 5" opacity=".7"/>
+ <text x="145" y="145" fill="#E8C55B" font-size="9">ROAD CLOSURE · SIM</text>
+ ${t?`<line x1="${s.from[0]}" y1="${s.from[1]}" x2="${t[0]}" y2="${t[1]}" stroke="#863FE2" stroke-width="3" stroke-dasharray="7 5"/>`:''}
+ ${Object.keys(s.H).map(k=>`<circle cx="${PT[k][0]}" cy="${PT[k][1]}" r="10" fill="${elig(s.H[k])?'#ef5350':s.target===k?'#E8C55B':'#863FE2'}"/><text x="${PT[k][0]-4}" y="${PT[k][1]+4}" font-size="10" font-weight="700" fill="#000">${k}</text><text x="${PT[k][0]+13}" y="${PT[k][1]-8}" font-size="9" fill="#ddd">Hospital ${k}</text>`).join('')}
+ ${ambulanceRows().map(a=>`<circle ${a.id==='AMB-01'?'id="amb"':''} cx="${a.point[0]}" cy="${a.point[1]}" r="${a.id==='AMB-01'?7:5}" fill="${a.id==='AMB-01'?'#fff':'#3ecf8e'}" stroke="#E8C55B" stroke-width="2"/><text x="${a.point[0]+7}" y="${a.point[1]+12}" fill="#fff" font-size="8">${a.id}</text>`).join('')}
+ <g transform="translate(12 310)"><rect width="278" height="21" rx="5" fill="#141414" stroke="#333"/><circle cx="13" cy="10" r="4" fill="#863FE2"/><text x="21" y="14" fill="#ddd" font-size="9">Hospital</text><circle cx="91" cy="10" r="4" fill="#3ecf8e"/><text x="99" y="14" fill="#ddd" font-size="9">Ambulance</text><line x1="169" y1="10" x2="185" y2="10" stroke="#ef5350" stroke-width="4"/><text x="190" y="14" fill="#ddd" font-size="9">Traffic</text><rect x="235" y="5" width="9" height="10" fill="#1d4ed8"/><text x="247" y="14" fill="#ddd" font-size="9">Flood</text></g>
+ </svg>`;
+}
+function cmp(){
+ const R=rank(),rec=el()[0];
+ return R.map(r=>{
+  const h=r.h,isRec=rec&&rec.k===r.k;
+  return`<div class="hosp ${isRec?'rec':''} ${r.e?'x':''}">
+   <div style="display:flex;justify-content:space-between;gap:8px"><b>${h.n}</b>${r.e?bd('NOT ELIGIBLE','no'):isRec?bd('★ RECOMMENDED','un'):bd('BACKUP','pu')}</div>
+   <div class="tag">${h.d} km · ETA ${h.eta} min · Cardiologist ${st(h.cardio)} · ICU ${st(h.icu)} · updated ${h.upd}m ago · ${h.conf} confidence · ${Math.round(h.rel*100)}% reliability</div>
+   <div class="tag">Neurologist ${st(h.neuro)} · Trauma surgeon ${st(h.trauma)} · Cath lab ${st(h.cath)} · CT ${st(h.ct)}</div>
+   ${r.e?`<div style="color:var(--bad);margin-top:6px">Excluded: ${r.e}. Mandatory requirements are filters, not penalties.</div>`:`<div style="margin-top:6px"><span class="big">${r.sc}</span>/100 readiness (prototype weights, not clinically validated)</div>
+   ${Object.keys(W).map(k=>`<div class="fr"><span>${LBL[k]} (${W[k]}%)</span><div class="bar"><i style="width:${h.v[k]*100}%"></i></div><span>${(W[k]*h.v[k]).toFixed(1)}</span></div>`).join('')}
+   <div class="tag" style="margin-top:6px">Why: ${r.k==='B'?'cardiologist + ICU confirmed, fresh data, strong handoff record — recommended even though farther.':h.cardio==='unv'?'cardiologist UNVERIFIED and data is stale, so it ranks lower until confirmed.':'meets requirements.'}</div>`}
+   ${s.stage===1&&isRec?`<div class="row"><button class="btn g" onclick="send('${r.k}')">Send emergency request to ${h.n}</button></div>`:''}
+  </div>`;
+ }).join('');
+}
+function amb(){
+ const t=s.target&&s.H[s.target];
+ return`${s.off?`<div class="warn">⚠ SIMULATED OFFLINE WARNING: live updates unavailable. Showing last accepted destination. <b>Dispatcher phone confirmation required.</b> Fictional hospital contact: 022-0000-0000</div>`:''}
+ ${s.alert?`<div class="warn"><b>SIMULATED DIVERSION ALERT:</b> ${s.alert.why}. ${s.alert.bk?`Backup: <b>${s.H[s.alert.bk].n}</b> (no automatic bed reservation).<div class="row"><button class="btn g" onclick="go(divert)">Confirm diversion to ${s.H[s.alert.bk].n}</button></div>`:'No eligible backup — call control room.'}</div>`:''}
+ <div class="grid"><div class="card"><h3>1 · Emergency registration <span class="sim">SIMULATED</span></h3>${s.stage===0?`
+ <label>Load sample case · fictional records</label><select id="sampleCase" onchange="loadCase(this.value)"><option value="">Choose a simulated case</option>${EMERGENCY_CASES.map(c=>`<option value="${c.id}">Case #${c.id} · ${c.category} · ${c.loc}</option>`).join('')}</select>
+ <label>Category</label><select id="cat">${['Cardiac','Stroke','Trauma','Respiratory','Other'].map(c=>`<option ${s.cat===c?'selected':''}>${c}</option>`).join('')}</select>
+ <label>Heart rate</label><input id="hr" type="number" value="${s.hr}"><label>BP</label><input id="bp" value="${s.bp}"><label>SpO₂ %</label><input id="spo2" type="number" value="${s.spo2}">
+ <label>Required resources</label><input value="Cardiologist, ICU, ECG/Cath lab (simulated cardiac scenario)" disabled>
+ <label>Patient location</label><input value="Andheri East, Mumbai (simulated)" disabled>
+ <div class="row"><button class="btn p" onclick="reg()">Register & match hospitals</button></div>`
+ :`<div>${bd(s.cat.toUpperCase(),'pu')} HR ${s.hr} · BP ${s.bp} · SpO₂ ${s.spo2}%</div><div class="tag">Fictional patient record "Case #${s.caseId||'1042'}" · SIMULATED · identity withheld from hospitals.</div>`}
+ <h3 style="margin-top:14px">Status</h3>${t?`<div><b>${t.n}</b> — ${s.acc?bd('ACCEPTED','ok'):s.alert?bd('LOST READINESS','no'):bd('PENDING','un')}</div>${s.token?`<div class="tag">Simulated token <span class="tok">${s.token}</span> (valid 15 min, records acceptance only — not a guarantee or bed reservation)</div>`:''}
+ <div class="big" style="margin-top:8px"><span id="eta">${eta()}</span> min ETA</div>${s.p>=1&&!s.done?`<div class="row"><button class="btn g" onclick="go(done)">Complete handover</button></div>`:''}${s.done?'<div>'+bd('HANDOVER COMPLETE — simulated outcome recorded','ok')+'</div>':''}`:'<div class="tag">No request sent yet.</div>'}
+ <div class="row"><button class="btn" onclick="go(()=>s.off=!s.off)">${s.off?'Restore connection':'Simulate connectivity loss'}</button></div></div>
+ <div class="card"><h3>2 · Hospital comparison <span class="sim">SIMULATED</span></h3>${s.stage>=1?cmp():'<div class="tag">Register a fictional emergency to evaluate simulated hospitals.</div>'}</div>
+ <div class="card"><h3>3 · Route & readiness <span class="sim">SIMULATED</span></h3>${map()}<div class="tag">Schematic map only · traffic, closures and flood zones are fictional simulation events.</div>
+ ${t?['team','equip','area'].map((k,i)=>`<div class="ms"><span>${['Emergency team alerted','Equipment ready','Receiving area ready'][i]}</span>${s.ms[k]?bd('DONE','ok'):bd('WAITING','un')}</div>`).join(''):''}</div></div>`;
+}
+function hos(){
+ const t=s.target&&s.H[s.target];
+ if(!t||s.stage<2)return`<div class="card"><h3>Incoming requests <span class="sim">SIMULATED</span></h3><div class="tag">No incoming simulated ambulance request. Use the Ambulance dashboard to register and send one.</div></div>`;
+ const exp=s.exp?Math.max(0,Math.round((s.exp-Date.now())/60000)):15,doneCount=Object.values(s.ms).filter(Boolean).length;
+ return`<div class="grid"><div class="card"><h3>${t.n} · Incoming request <span class="sim">SIMULATED</span></h3><div>${bd(s.cat.toUpperCase(),'pu')} ETA ${eta()} min</div><div class="tag">Fictional case #${s.caseId} · summary shared: HR ${s.hr}, BP ${s.bp}, SpO₂ ${s.spo2}%. No patient identity.</div>
+ ${s.alert?bd('Capacity lost — dispatcher notified','no'):s.acc?bd('ACCEPTED','ok'):`<div class="row"><button class="btn g" onclick="go(accept)">Accept & generate token</button><button class="btn r" onclick="go(decline)">Decline</button></div>`}
+ ${s.token?`<h3 style="margin-top:14px">Simulated acceptance token</h3><div class="tok">${s.token}</div><div class="tag">Expires in ~${exp} min. Acceptance record only; does not guarantee treatment or reserve a bed.</div>`:''}</div>
+ <div class="card"><h3>Preparation milestones <span class="sim">SIMULATED</span> · ${doneCount} of 3 done</h3>${[['team','Emergency team alerted'],['equip','Required equipment ready'],['area','Receiving area ready']].map(([k,l])=>`<div class="ms"><span>${l}</span><button class="btn ${s.ms[k]?'p':''}" ${s.acc?'':'disabled'} onclick="ms('${k}')">${s.ms[k]?'Done ✓':'Mark ready'}</button></div>`).join('')}
+ <div class="ms"><span>Ambulance arrival</span>${s.p>=1?bd('ARRIVED','ok'):bd('EN ROUTE','un')}</div><div class="ms"><span>Patient handover</span>${s.done?bd('DONE','ok'):s.p>=1?`<button class="btn g" onclick="go(done)">Confirm handover</button>`:bd('PENDING','un')}</div></div>
+ <div class="card"><h3>Hospital capacity <span class="sim">SIMULATED</span></h3><div>ICU: ${st(t.icu)} · Cardiologist: ${st(t.cardio)}</div><div class="tag">Last updated ${t.upd} min ago · ${t.conf} confidence · ${Math.round(t.rel*100)}% reliability</div><div class="row"><button class="btn r" ${s.acc&&!s.done?'':'disabled'} onclick="go(capLoss)">Simulate losing ICU capacity</button></div></div></div>`;
+}
+function waitChart(){
+ const waits=Object.keys(s.H).map(k=>{const xs=s.hist.filter(x=>x.h===k);return{k,avg:xs.length?xs.reduce((a,x)=>a+x.w,0)/xs.length:0}});
+ const max=Math.max(1,...waits.map(x=>x.avg));
+ return waits.map(x=>`<div class="chart-row"><span>${s.H[x.k].n.replace(' (Simulated)','')}</span><div class="chart-track"><div class="chart-fill" style="width:${x.avg/max*100}%"></div></div><b>${x.avg.toFixed(1)}m</b></div>`).join('');
+}
+function splitChart(){
+ const a=s.hist.filter(x=>x.o==='Accepted').length,r=s.hist.filter(x=>x.o==='Redirected').length,total=a+r,pct=total?Math.round(a/total*100):0;
+ return`<div class="split"><div class="donut" style="--accepted:${pct}%"></div><div><div>${bd('ACCEPTED','ok')} ${a}</div><div style="margin-top:8px">${bd('REDIRECTED','un')} ${r}</div><div class="tag" style="margin-top:8px">${pct}% accepted among accepted/redirected simulated handoffs</div></div></div>`;
+}
+function trendChart(){
+ const colors=['#E8C55B','#863FE2','#3ecf8e','#5ab1ff','#ef8d5b','#f16ec7'];
+ const lines=Object.keys(s.H).map((k,i)=>{
+  const values=RELIABILITY_TREND[k],points=values.map((v,j)=>`${40+j*78},${145-(v-45)*2.1}`).join(' ');
+  return`<polyline points="${points}" fill="none" stroke="${colors[i]}" stroke-width="2"/><circle cx="430" cy="${145-(values[5]-45)*2.1}" r="3" fill="${colors[i]}"/>`;
+ }).join('');
+ return`<svg viewBox="0 0 470 175" role="img" aria-label="Simulated reliability trend per hospital">
+ <path d="M40 25V145H440" fill="none" stroke="#555"/>
+ ${[50,60,70,80,90].map(v=>`<line x1="40" y1="${145-(v-45)*2.1}" x2="440" y2="${145-(v-45)*2.1}" stroke="#282828"/><text x="5" y="${149-(v-45)*2.1}" fill="#999" font-size="10">${v}%</text>`).join('')}
+ ${lines}<text x="40" y="165" fill="#999" font-size="10">6 recent simulated checkpoints →</text></svg>
+ <div class="row">${Object.keys(s.H).map((k,i)=>`<span style="font-size:11px;color:${colors[i]}">● ${k}</span>`).join('')}</div>`;
+}
+function adm(){
+ const ambulanceRowsNow=ambulanceRows();
+ return`<div class="grid"><div class="card"><h3>Hospitals overview <span class="sim">SIMULATED</span></h3><div class="scroll"><table><tr><th>Hospital</th><th>Cardio</th><th>Neuro</th><th>Trauma</th><th>ICU</th><th>Cath / CT</th><th>Updated</th><th>Confidence</th><th>Reliability</th></tr>
+ ${Object.values(s.H).map(h=>`<tr><td>${h.n}</td><td>${st(h.cardio)}</td><td>${st(h.neuro)}</td><td>${st(h.trauma)}</td><td>${st(h.icu)}</td><td>${st(h.cath)} / ${st(h.ct)}</td><td>${h.upd}m</td><td>${h.conf}</td><td>${Math.round(h.rel*100)}%</td></tr>`).join('')}</table></div></div>
+ <div class="card"><h3>Ambulance fleet <span class="sim">SIMULATED</span></h3><div class="scroll"><table><tr><th>ID</th><th>Status</th><th>Destination</th><th>ETA</th></tr>${ambulanceRowsNow.map(a=>`<tr><td>${a.id}</td><td>${a.status}</td><td>${a.dest}</td><td>${a.eta}</td></tr>`).join('')}</table></div></div>
+ <div class="card"><h3>Recent & incoming emergencies <span class="sim">SIMULATED</span></h3><div class="scroll"><table><tr><th>Fictional case</th><th>Category</th><th>Vitals · HR / BP / SpO₂</th><th>Area</th><th>Status</th></tr>${EMERGENCY_CASES.map((c,i)=>`<tr><td>#${c.id}</td><td>${c.category}</td><td>${c.hr} / ${c.bp} / ${c.spo2}%</td><td>${c.loc}</td><td>${i===0&&s.stage>=1?'Active':'Sample'}</td></tr>`).join('')}</table></div></div>
+ <div class="card"><h3>Simulated alerts <span class="sim">SIMULATED</span></h3>${ALERT_SEED.map(a=>`<div class="alert-row"><span class="b sev-${a.severity.toLowerCase()}">${a.severity}</span><div><b>${a.title}</b><div class="tag">${a.detail}</div></div></div>`).join('')}${s.alert?`<div class="alert-row">${bd('LIVE','no')}<b>${s.alert.why}</b></div>`:''}</div>
+ <div class="card"><h3>Average handoff wait · simulated</h3><p class="section-note">Seeded and session handoff records, in minutes.</p>${waitChart()}</div>
+ <div class="card"><h3>Accepted vs redirected · simulated</h3><p class="section-note">Seeded and session handoff records.</p>${splitChart()}</div>
+ <div class="card trend"><h3>Reliability trend by hospital · simulated</h3><p class="section-note">Illustrative six-checkpoint trend; not a live operational feed.</p>${trendChart()}</div>
+ <div class="card"><h3>Handoff history <span class="sim">SIMULATED</span></h3><div class="scroll"><table><tr><th>Timestamp</th><th>Hospital</th><th>Outcome</th><th>Wait</th></tr>${s.hist.map(x=>`<tr><td>${x.t}</td><td>${s.H[x.h].n}</td><td>${x.o==='Accepted'?bd(x.o,'ok'):x.o==='Declined'?bd(x.o,'no'):bd(x.o,'un')}</td><td>${x.w}m</td></tr>`).join('')}</table></div></div></div>
+ <div class="row"><button class="btn r" onclick="resetDemo()">Reset demo</button></div>`;
+}
+function resetDemo(){clearInterval(timer);timer=null;s=init();render()}
+function preset(name){
+ clearInterval(timer);timer=null;s=init();s.stage=1;s.caseId='1042';s.cat='Cardiac';s.hr=128;s.bp='90/60';s.spo2=91;
+ if(name==='accepted'){
+  s.role='hos';s.target='B';s.stage=3;s.acc=true;s.token='RL-DEMO-7F3A2C';s.exp=Date.now()+15*60000;s.ms={team:1,equip:1,area:0};s.p=.35;
+ }else if(name==='diversion'){
+  s.role='amb';s.target='B';s.stage=3;s.p=.42;s.H.B.icu='no';s.H.B.v.res=.1;s.H.B.rel=.75;s.alert={why:'Hospital B (Simulated) lost ICU capacity (simulated)',bk:'C'};
+ }else if(name==='offline'){
+  s.role='amb';s.off=true;
+ }else if(name==='control'){
+  s.role='adm';s.target='B';s.stage=3;s.acc=true;s.token='RL-DEMO-7F3A2C';s.p=.35;
+ }else{
+  s.role='amb';
+ }
+ render();
+}
+function hint(){
+ const m=['Step 1: As ambulance crew, load or enter the fictional cardiac case and press Register.','Step 2: Hospital A is excluded (no cardiologist). Hospital B is recommended; send the request.','Step 3: Switch to the Hospital dashboard and accept the request to issue a token.','Step 4: Mark milestones ready, then "Simulate losing ICU capacity" to trigger diversion.','Step 5: Back on Ambulance, confirm diversion to the backup hospital; it must accept in turn.','Step 6: Wait for arrival, complete handover, then see reliability update in Control Room.'];
+ let i=s.stage===0?0:s.stage===1?1:s.alert?4:s.stage===2?2:s.stage===3?3:5;
+ if(s.stage===3&&s.target==='C')i=s.p>=1?5:5;
+ return`<div class="hint">${m[Math.min(i,5)]}</div>`;
+}
+function render(){
+ $('nav').innerHTML=[['amb','Ambulance / Dispatcher'],['hos','Hospital Coordinator'],['adm','Control Room']].map(([k,l])=>`<button class="${s.role===k?'on':''}" onclick="go(()=>s.role='${k}')">${l}</button>`).join(' ');
+ $('app').innerHTML=(s.role==='adm'?'':hint())+(s.role==='amb'?amb():s.role==='hos'?hos():adm());
+}
+render();
+</script></body></html>
